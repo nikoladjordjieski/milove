@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MiLove – kreativni studio</title>
+<meta name="description" content="MiLove je kreativni studio za digitalni PR i komunikaciju iz Beograda: strategija, društvene mreže, Meta kampanje i kreativa.">
+<meta name="theme-color" content="#F4F4F2">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="MiLove">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: miran, siguran studio; malo reči, puno vazduha.
+   IDEA: radovi se vrte kao beskrajna traka feedova, plavi kvadrat vodi kroz korake.
+   PICTURE: tri kolone feedova koje teku gore-dole bez prekida.
+   COLOUR and TYPE: papir #F4F4F2, mastilo #0E0E10, MiLove plava #1B17EB; Poppins + DM Mono za oznake.
+   LAYOUT: hero tekst levo / feedovi desno, traka imena, usluge u redovima, koraci, plava kontakt traka. */
+:root{color-scheme:light;--bg:#F4F4F2;--ink:#0E0E10;--blue:#1B17EB;--lav:#DCDCFF;--mute:#5E5E66;--line:#DAD9D4;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1680px;margin:0 auto;padding:0 max(4vw,18px)}
+@supports(padding:max(0px,env(safe-area-inset-left,0px))){.wrap{padding-left:max(4vw,18px,env(safe-area-inset-left,0px));padding-right:max(4vw,18px,env(safe-area-inset-right,0px))}}
+.mono{font-family:'DM Mono',ui-monospace,monospace;letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:500 15px Poppins,sans-serif;text-decoration:none;border:2px solid var(--blue);cursor:pointer;transition:transform .25s,background .25s,color .25s}
+.btn.solid{background:var(--blue);color:#fff}.btn.solid:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--blue)}.btn.ghost:hover{background:var(--blue);color:#fff}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,.chip input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
+.sq{display:inline-block;width:.55em;height:.55em;background:var(--blue);flex:none}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:rgba(244,244,242,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.sc{border-color:var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+nav .logo img{height:34px;width:auto}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-size:15px;color:var(--ink);padding:10px 0;position:relative}
+nav ul a::after{content:'';position:absolute;left:0;bottom:4px;width:0;height:2px;background:var(--blue);transition:width .3s}
+nav ul a:hover::after{width:100%}
+nav .btn{min-height:44px;padding:0 20px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,120px);align-items:center;height:max(620px,calc(100svh - 72px - 64px));padding-block:0}
+.kick{display:flex;align-items:center;gap:10px;color:var(--blue);font-size:14px;margin:0 0 22px}
+h1{font-weight:700;font-size:clamp(44px,5.8vw,116px);line-height:1;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h1 .b{color:var(--blue)}
+.lead{font-size:clamp(17px,1.15vw,22px);color:var(--mute);max-width:30em;margin:26px 0 34px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.feeds{position:relative;height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.col{display:flex;flex-direction:column;animation:up var(--d,46s) linear infinite;will-change:transform;backface-visibility:hidden}
+.col.down{animation-name:down}
+.feeds:hover .col{animation-play-state:paused}
+.f{margin:0 0 20px}
+.f img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;box-shadow:0 18px 40px -24px rgba(14,14,16,.45);background:#e6e6e2}
+.f figcaption{display:grid;gap:1px;font-size:11px;color:var(--mute);padding:8px 2px 0;line-height:1.35}
+.f figcaption b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;color:var(--ink);font-family:Poppins,sans-serif;letter-spacing:0;font-size:13px}
+@keyframes up{to{transform:translateY(-50%)}}
+@keyframes down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+
+/* ticker */
+.tick{background:var(--blue);color:#fff;overflow:hidden;height:64px;display:flex;align-items:center}
+.track{display:flex;width:max-content;animation:side var(--td,40s) linear infinite;will-change:transform}
+.track span{flex:none;display:flex;align-items:center;gap:32px;padding-right:32px;font-size:clamp(18px,2vw,24px);font-weight:500;white-space:nowrap}
+.track i{flex:none;width:12px;height:12px;background:#fff;display:block}
+@keyframes side{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:clamp(72px,7vw,120px) 0;min-height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:center}
+section>.wrap{width:100%}
+.about{min-height:0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px;margin-bottom:clamp(36px,5vw,64px)}
+h2{font-weight:700;font-size:clamp(34px,4vw,76px);line-height:1.05;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.head p{max-width:26em;color:var(--mute);margin:0;font-size:clamp(16px,1.1vw,20px)}
+
+/* services */
+.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.svc li{display:grid;grid-template-columns:56px minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;padding:clamp(24px,2.4vw,40px) 12px;border-bottom:1px solid var(--line);transition:background .35s,padding .35s}
+.svc li:hover{background:var(--card);padding-inline:24px}
+.svc .ic{width:20px;height:20px;background:var(--blue);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.svc li:hover .ic{transform:rotate(45deg) scale(1.2)}
+.svc h3{font-weight:600;font-size:clamp(22px,2.1vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0}
+.svc p{margin:0;color:var(--mute);font-size:clamp(15px,1vw,19px)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.tags span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--bg);white-space:nowrap}
+
+/* steps */
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:56px}
+.rail{position:absolute;left:0;right:0;top:15px;height:2px;background:var(--line)}
+.rail b{position:absolute;left:0;top:0;height:2px;background:var(--blue);width:var(--p,0%);transition:width .9s cubic-bezier(.6,0,.2,1)}
+.mover{position:absolute;top:0;width:32px;height:32px;background:var(--blue);left:var(--x,0%);transition:left .9s cubic-bezier(.6,0,.2,1),transform .9s;transform:rotate(var(--r,0deg))}
+.step{opacity:.38;transition:opacity .5s}
+.step.on{opacity:1}
+.step .n{font-size:13px;color:var(--blue);margin-bottom:10px}
+.step h3{font-weight:600;font-size:clamp(20px,1.5vw,28px);margin:0 0 8px;letter-spacing:-.01em}
+.step p{margin:0;color:var(--mute);font-size:clamp(15px,1vw,18px)}
+
+/* about strip */
+.about{background:var(--ink);color:#fff}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.about h2 .b{color:#8E8BFF}
+.about p{color:#C9C9D1;margin:0 0 18px}
+.vals{display:flex;flex-wrap:wrap;gap:10px}
+.vals span{border:1px solid #3A3A44;border-radius:999px;padding:8px 16px;font-size:14px;display:flex;align-items:center;gap:10px}
+.vals i{width:8px;height:8px;background:#8E8BFF;display:block}
+
+/* contact */
+.contact{background:var(--blue);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.contact h2{font-size:clamp(40px,4.8vw,96px)}
+.contact .side p{color:#DCDCFF;max-width:24em;margin:24px 0 32px}
+.direct{display:grid;gap:10px;font-size:15px}
+.direct a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:12px}
+.direct a:hover{text-decoration:underline}
+.direct i{width:8px;height:8px;background:#fff;display:block}
+form{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(22px,3vw,40px);display:grid;gap:18px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label.fl{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+input[type=text],input[type=email],input[type=tel],textarea{font:16px Poppins,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid transparent;border-radius:12px;padding:13px 14px;width:100%;transition:border-color .2s,background .2s}
+input:focus,textarea:focus{border-color:var(--blue);background:#fff;outline:none}
+textarea{min-height:130px;resize:vertical}
+fieldset{border:0;margin:0;padding:0}
+legend{font-size:13px;color:var(--mute);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);font-size:14px;cursor:pointer;transition:all .2s}
+.chip input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.err{color:#C4122F;font-size:13px;min-height:1em}
+.ok{display:none;background:var(--lav);border-radius:14px;padding:16px 18px;font-size:15px}
+.ok.show{display:block}
+form .btn{justify-self:start}
+.note{font-size:13px;color:var(--mute);margin:0}
+
+footer{background:var(--ink);color:#C9C9D1;padding:36px 0 calc(36px + env(safe-area-inset-bottom))}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
+footer img{height:30px;width:auto}
+footer .sl{color:#fff;font-style:italic}
+footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}
+.legal{display:grid;gap:4px;font-size:14px;text-align:right}
+@media(max-width:820px){.legal{text-align:left}}
+
+
+
+/* mobile */
+.nr{display:flex;align-items:center;gap:8px}
+.burger{display:none;width:44px;height:44px;border:0;background:transparent;border-radius:12px;cursor:pointer;position:relative;padding:0}
+.burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--ink);transition:transform .3s,top .3s}
+.burger span:first-child{top:17px}.burger span:last-child{top:25px}
+.burger[aria-expanded=true] span:first-child{top:21px;transform:rotate(45deg)}
+.burger[aria-expanded=true] span:last-child{top:21px;transform:rotate(-45deg)}
+.mmenu{display:grid;padding:6px max(18px,env(safe-area-inset-left)) 18px;border-bottom:1px solid var(--line)}
+.mmenu[hidden]{display:none}
+.mmenu a{display:flex;align-items:center;min-height:52px;font-size:20px;font-weight:500;text-decoration:none;border-top:1px solid var(--line)}
+@media(max-width:820px){
+  .burger{display:block}
+  nav{height:64px}
+  nav .logo img{height:28px}
+  html{scroll-padding-top:68px}
+  .hero{padding-block:28px 8px;gap:28px}
+  h1{font-size:clamp(42px,12vw,64px)}
+  .lead{margin:18px 0 26px}
+  .cta .btn{flex:1 1 auto}
+  .f{width:min(56vw,240px)}
+  .tick{height:52px}
+  .track span{font-size:17px;gap:22px;padding-right:22px}
+  .track i{width:9px;height:9px}
+  section{padding:64px 0}
+  .head{margin-bottom:28px}
+  .svc li{padding:22px 4px}
+  .svc li:hover{padding-inline:4px;background:transparent}
+  form{border-radius:18px}
+  .chip span{min-height:42px;padding:0 14px}
+  footer .wrap{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:820px) and (orientation:landscape){.f{width:180px}}
+@media(max-height:560px) and (min-width:821px){.hero{height:auto;padding-block:32px}.feeds{height:440px}section{min-height:0}h1{font-size:clamp(40px,5vw,64px)}}
+@media(hover:none){.feeds:hover .col{animation-play-state:running}.svc li:hover .ic{transform:none}}
+
+/* privacy view */
+#privatnost{display:none}
+body.priv main>*:not(#privatnost),body.priv .tick{display:none}
+body.priv #privatnost{display:block;min-height:0}
+.pp{max-width:880px}
+.pp h2{margin:18px 0 20px}
+.pp h3{font-weight:600;font-size:clamp(19px,1.3vw,24px);margin:44px 0 12px;letter-spacing:-.01em}
+.pp p,.pp li{color:#2C2C33;font-size:clamp(16px,1vw,18px)}
+.pp ul{padding-left:20px}
+.pp .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--blue);text-decoration:none;font-weight:500}
+.pp table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.pp th,.pp td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.pp th{font-weight:600;font-size:13px;color:var(--mute)}
+.pp .meta{color:var(--mute);font-size:14px}
+@media(max-width:820px){.hero{height:auto}section{min-height:0}}
+@media(max-width:600px){.pp table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:13px}}
+
+/* reveal */
+[data-r]{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+[data-r].in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .svc li{grid-template-columns:32px minmax(0,1fr);row-gap:8px}
+  .svc p,.tags{grid-column:2}.tags{justify-content:flex-start}
+  .about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:820px){
+  nav ul{display:none}
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:40px}
+  .feeds{height:auto;grid-template-columns:minmax(0,1fr);gap:12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .col{flex-direction:row;width:max-content;animation-name:side}
+  .col.down{animation-name:sideb}
+  .f{width:220px;margin:0 14px 0 0}
+  .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:40px}
+  .rail,.mover{display:none}
+  .step{opacity:1}
+}
+@keyframes sideb{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(max-width:560px){
+  .row2,.steps{grid-template-columns:minmax(0,1fr)}
+  nav .btn{padding:0 16px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .col,.track{animation:none}
+  [data-r]{opacity:1;transform:none;transition:none}
+  .rail b,.mover{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <nav class="wrap" aria-label="Glavna navigacija">
+    <a class="logo" href="#top" aria-label="MiLove početak"><img src="img/logo_blue.png" alt="MiLove with love" width="128" height="34"></a>
+    <ul>
+      <li><a href="#usluge">Usluge</a></li>
+      <li><a href="#kako">Kako radimo</a></li>
+      <li><a href="#onama">O nama</a></li>
+    </ul>
+    <div class="nr">
+      <a class="btn solid" href="#kontakt">Pošalji poruku</a>
+      <button class="burger" id="burger" type="button" aria-label="Meni" aria-expanded="false" aria-controls="mmenu"><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mmenu" id="mmenu" hidden>
+    <a href="#usluge">Usluge</a><a href="#kako">Kako radimo</a><a href="#onama">O nama</a><a href="#kontakt">Kontakt</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <p class="kick mono"><span class="sq"></span>Kreativni studio · With love</p>
+      <h1>Od detalja<br>do <span class="b">brenda.</span></h1>
+      <p class="lead">Kreativni studio za digitalni PR i komunikaciju. Strategija, društvene mreže i Meta kampanje, uz kreativu koja ih prati, od prve ideje do mesečnog izveštaja.</p>
+      <div class="cta">
+        <a class="btn solid" href="#kontakt">Pošalji poruku</a>
+        <a class="btn ghost" href="#usluge">Šta radimo</a>
+      </div>
+    </div>
+    <div class="feeds" id="feeds" aria-label="Neki od naših radova"></div>
+  </div>
+
+  <div class="tick" aria-hidden="true"><div class="track" id="track"></div></div>
+
+  <section id="usluge">
+    <div class="wrap">
+      <div class="head" data-r>
+        <h2>Sve na jednom mestu.</h2>
+        <p>Digitalni PR i komunikacija, uz kreativu koja ih prati. Od strategije do kampanje radi jedan tim.</p>
+      </div>
+      <ul class="svc" id="svc"></ul>
+    </div>
+  </section>
+
+  <section id="kako">
+    <div class="wrap">
+      <div class="head" data-r>
+        <h2>Korak po korak.</h2>
+        <p>Svaka saradnja prolazi iste korake, bez preskakanja. Obim, rok i cena dogovaraju se pre početka rada.</p>
+      </div>
+      <div class="steps" id="steps" data-r>
+        <div class="rail"><b></b></div>
+        <div class="mover" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="onama">
+    <div class="wrap">
+      <div data-r>
+        <h2>Mi smo iza kamere.<br><span class="b">Vaš brend je ispred.</span></h2>
+      </div>
+      <div data-r>
+        <p>MiLove with love: ime nije slučajno. Svaki projekat radimo kao da je naš, s pažnjom i s ljubavlju prema detalju.</p>
+        <div class="vals"><span><i></i>Toplina</span><span><i></i>Ljudi</span><span><i></i>Nove ideje</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="kontakt">
+    <div class="wrap">
+      <div class="side" data-r>
+        <h2>Prvi korak je jedna poruka.</h2>
+        <p>Recite nam šta vam treba. Javljamo se u roku od jednog radnog dana, a ponudu pravimo po meri vašeg projekta.</p>
+        <div class="direct">
+          <a href="mailto:office@milove.rs"><i></i>office@milove.rs</a>
+          <a href="https://instagram.com/milove.rs"><i></i>@milove.rs</a>
+        </div>
+      </div>
+      <form id="form" novalidate data-r>
+        <div class="row2">
+          <label class="fl" for="ime">Ime i prezime<input id="ime" name="ime" type="text" autocomplete="name" autocapitalize="words" required></label>
+          <label class="fl" for="firma">Firma ili brend (opciono)<input id="firma" name="firma" type="text" autocomplete="organization"></label>
+        </div>
+        <div class="row2">
+          <label class="fl" for="mail">Email<input id="mail" name="mail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required></label>
+          <label class="fl" for="tel">Telefon (opciono)<input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel"></label>
+        </div>
+        <fieldset>
+          <legend>Šta vam treba?</legend>
+          <div class="chips" id="chips"></div>
+        </fieldset>
+        <label class="fl" for="poruka">Poruka<textarea id="poruka" name="poruka" placeholder="Ukratko o vašem brendu i cilju" required></textarea></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn solid" type="submit">Pošalji poruku</button>
+        <p class="ok" id="ok" role="status"></p>
+        <p class="note">Poruka stiže na office@milove.rs. Slanjem poruke prihvatate <a href="#privatnost" style="color:var(--blue)">Politiku privatnosti</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="privatnost" aria-labelledby="pp-t">
+    <div class="wrap pp">
+      <a class="back" href="#kontakt">← Nazad na sajt</a>
+      <h2 id="pp-t">Politika privatnosti</h2>
+      <p class="meta">MiLove · važi od [DATUM]</p>
+      <p>MiLove obrađuje samo podatke o ličnosti koji su potrebni za saradnju, u skladu sa Zakonom o zaštiti podataka o ličnosti. Rukovalac podacima je vlasnica studija, [IME I PREZIME] PR MiLove, [ADRESA], Beograd, kontakt: <a href="mailto:office@milove.rs" style="color:var(--blue)">office@milove.rs</a>.</p>
+      <h3>Koje podatke obrađujemo i zašto</h3>
+      <table class="stack">
+        <thead><tr><th>Podaci</th><th>Svrha</th><th>Pravni osnov</th><th>Rok čuvanja</th></tr></thead>
+        <tbody>
+          <tr><td>Ime, e-mail i telefon iz upita</td><td>Odgovor na upit i ponuda</td><td>Radnje pre zaključenja ugovora</td><td>12 meseci ako saradnja ne počne</td></tr>
+          <tr><td>Podaci klijenta i kontakt osobe</td><td>Izvršenje ugovora, komunikacija</td><td>Ugovor</td><td>Trajanje saradnje + 2 godine</td></tr>
+          <tr><td>Podaci za račune</td><td>Fakturisanje i knjigovodstvo</td><td>Zakonska obaveza</td><td>Rok propisan zakonom (najmanje 10 godina za knjigovodstvene isprave)</td></tr>
+          <tr><td>Fotografije i snimci osoba</td><td>Izrada sadržaja</td><td>Pristanak snimljene osobe</td><td>Dok traje pravo korišćenja sadržaja</td></tr>
+          <tr><td>Poseta sajtu i kontakt forma</td><td>Rad sajta i statistika</td><td>Pristanak (kolačići)</td><td>Do 13 meseci</td></tr>
+        </tbody>
+      </table>
+      <h3>Kome se podaci daju</h3>
+      <p>Samo knjigovođi, banci i alatima neophodnim za rad (npr. e-mail, skladište fajlova, Meta). MiLove ne prodaje podatke.</p>
+      <h3>Podaci publike klijenta</h3>
+      <p>Poruke, komentari i podaci iz oglasa sa naloga klijenta obrađuju se samo po nalogu klijenta i samo za njegov posao. Klijent je rukovalac tim podacima.</p>
+      <h3>Snimanje</h3>
+      <p>Pre snimanja osoba koje se pojavljuju u sadržaju (zaposleni, gosti, modeli) klijent ili MiLove obezbeđuju njihov pristanak.</p>
+      <h3>Vaša prava</h3>
+      <p>Svako može tražiti uvid, ispravku, brisanje, ograničenje obrade, prenos podataka ili povlačenje pristanka, putem e-maila <a href="mailto:office@milove.rs" style="color:var(--blue)">office@milove.rs</a>. Odgovor stiže u roku od 30 dana.</p>
+      <h3>Pritužba</h3>
+      <p>Lice može podneti pritužbu Povereniku za informacije od javnog značaja i zaštitu podataka o ličnosti.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo_white.png" alt="MiLove with love" width="113" height="30">
+    <span class="sl">With love.</span>
+    <div class="legal">
+      <span>© 2026 [IME I PREZIME] PR MiLove · Sedište: Beograd · PIB: [PIB] · Matični broj: [MB]</span>
+      <span><a href="mailto:office@milove.rs">office@milove.rs</a> · <a href="https://instagram.com/milove.rs">Instagram</a> · <a href="#privatnost">Politika privatnosti</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const FEEDS=[
+  {img:'img/feed1.webp',name:'Mokra Gora Trail',ind:'sport',plat:'Instagram'},
+  {img:'img/feed2.webp',name:'BelGarden Apartments',ind:'real estate',plat:'Instagram'},
+  {img:'img/feed3.webp',name:'Arte Frame',ind:'art',plat:'Instagram'},
+  {img:'img/feed4.webp',name:'Namy Costumes',ind:'fashion',plat:'Instagram'},
+  {img:'img/feed5.webp',name:'Ice Fyre',ind:'tech',plat:'LinkedIn'},
+  {img:'img/feed6.webp',name:'Fitnes Kultura',ind:'fitnes',plat:'Instagram'}
+];
+const SVC=[
+  {t:'Strategija komunikacije',c:'Strategija',d:'Strategija i plan sadržaja usklađeni sa ciljevima i pravilima vašeg brenda.',tags:['Strategija','Plan sadržaja','Ton i poruke']},
+  {t:'Društvene mreže',c:'Društvene mreže',d:'Vođenje komunikacije na mrežama: objave, opisi, tekstovi i saopštenja.',tags:['Instagram','LinkedIn','Tekstovi']},
+  {t:'Kampanje i Meta oglasi',c:'Meta oglasi',d:'Komunikacione kampanje koje pogađaju pravu publiku, uz analizu i mesečni izveštaj.',tags:['Meta oglasi','Ciljanje','Izveštaj']},
+  {t:'Kreativa u službi komunikacije',c:'Kreativa',d:'Dizajn objava i story-ja, snimanje, montaža i reels.',tags:['Dizajn','Snimanje','Montaža','Reels']}
+];
+const STEPS=[
+  {t:'Prva poruka i upoznavanje',d:'Odgovaramo u roku od jednog radnog dana. Sledi besplatan uvodni razgovor o ciljevima, publici i budžetu.'},
+  {t:'Ponuda i ugovor',d:'Pismena ponuda sa obimom i rokovima stiže u roku od 3 radna dana. Rad počinje posle potpisanog ugovora.'},
+  {t:'Strategija i kreativa',d:'Predlažemo strategiju i plan sadržaja. Posle vašeg odobrenja izrađujemo, objavljujemo i vodimo kampanje.'},
+  {t:'Izveštaj i rast',d:'Svakog meseca dobijate izveštaj sa preporukama za naredni period.'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=(f,hidden)=>`<figure class="f"${hidden?' aria-hidden="true"':''}><img src="${f.img}" alt="${hidden?'':'Primer našeg feeda: '+esc(f.ind)}" width="640" height="800" decoding="async"></figure>`;
+const orders=[[0,2,4],[3,5,1]];
+const speeds=['40s','46s'];
+document.getElementById('feeds').innerHTML=orders.map((o,i)=>{
+  const list=o.map(k=>FEEDS[k]);
+  return `<div class="col${i===1?' down':''}" style="--d:${speeds[i]}">${list.map(f=>card(f,false)).join('')}${list.map(f=>card(f,true)).join('')}</div>`;
+}).join('');
+
+const IND=['Real estate','Fashion','Sport','Art','Hospitality','Fitness','Tech'];
+const trk=document.getElementById('track'),one=IND.map(n=>`<span>${esc(n)}<i></i></span>`).join('');
+const fill=()=>{
+  trk.innerHTML=one;const w=trk.scrollWidth||1;
+  const k=Math.max(1,Math.ceil((innerWidth+200)/w));
+  const half=one.repeat(k);trk.innerHTML=half+half;
+  trk.style.setProperty('--td',(w*k/80).toFixed(1)+'s');
+};
+fill();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fill,200)});
+if(document.fonts)document.fonts.ready.then(fill);
+
+document.getElementById('svc').innerHTML=SVC.map(s=>`<li data-r><span class="ic" aria-hidden="true"></span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="tags mono">${s.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div></li>`).join('');
+document.getElementById('chips').innerHTML=SVC.map((s,i)=>`<label class="chip"><input type="checkbox" name="usluga" value="${esc(s.t)}" id="u${i}"><span>${esc(s.c)}</span></label>`).join('')+`<label class="chip"><input type="checkbox" name="usluga" value="Nisam siguran/na" id="u4"><span>Nisam siguran/na</span></label>`;
+
+const stepsEl=document.getElementById('steps');
+stepsEl.insertAdjacentHTML('beforeend',STEPS.map((s,i)=>`<div class="step"><div class="n mono">Korak ${i+1} od 4</div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join(''));
+const stepEls=[...stepsEl.querySelectorAll('.step')];
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=-1,timer=null;
+const show=i=>{
+  cur=i;
+  stepEls.forEach((el,k)=>el.classList.toggle('on',k<=i));
+  const w=stepsEl.clientWidth,colW=(w-24*3)/4,x=i*(colW+24);
+  stepsEl.style.setProperty('--x',x+'px');
+  stepsEl.style.setProperty('--r',(i*90)+'deg');
+  stepsEl.style.setProperty('--p',(x+16)+'px');
+};
+const run=()=>{if(timer)return;show(0);timer=setInterval(()=>show(cur>=3?0:cur+1),2600)};
+const stop=()=>{clearInterval(timer);timer=null};
+if(rm){stepEls.forEach(e=>e.classList.add('on'))}
+else{
+  const so=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?run():stop()),{threshold:.35});
+  so.observe(stepsEl);
+  const ro=new ResizeObserver(()=>{if(cur>=0)show(cur)});ro.observe(stepsEl);
+}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('[data-r]').forEach((el,i)=>{el.style.transitionDelay=(el.closest('#svc')?[...el.parentNode.children].indexOf(el)*90:0)+'ms';io.observe(el)});
+
+
+const route=()=>{const p=location.hash==='#privatnost',was=document.body.classList.contains('priv');document.body.classList.toggle('priv',p);if(p)scrollTo(0,0);else if(was){const t=location.hash&&document.getElementById(location.hash.slice(1));t?t.scrollIntoView():scrollTo(0,0)}};
+addEventListener('hashchange',route);route();
+
+const bg=document.getElementById('burger'),mm=document.getElementById('mmenu');
+const setM=o=>{bg.setAttribute('aria-expanded',o);mm.hidden=!o};
+bg.addEventListener('click',()=>setM(mm.hidden));
+mm.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
+addEventListener('resize',()=>{if(innerWidth>820)setM(false)});
+const hdr=document.querySelector('header');
+addEventListener('scroll',()=>hdr.classList.toggle('sc',scrollY>8),{passive:true});
+
+const form=document.getElementById('form'),err=document.getElementById('err'),ok=document.getElementById('ok');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  err.textContent='';ok.classList.remove('show');
+  const v=id=>document.getElementById(id).value.trim();
+  if(!v('ime')){err.textContent='Upišite ime i prezime.';return document.getElementById('ime').focus()}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('mail'))){err.textContent='Upišite ispravnu email adresu.';return document.getElementById('mail').focus()}
+  if(!v('poruka')){err.textContent='Napišite nam par reči o projektu.';return document.getElementById('poruka').focus()}
+  const us=[...form.querySelectorAll('input[name=usluga]:checked')].map(x=>x.value);
+  const body=`Ime: ${v('ime')}\nFirma: ${v('firma')||'-'}\nEmail: ${v('mail')}\nTelefon: ${v('tel')||'-'}\nUsluge: ${us.join(', ')||'-'}\n\n${v('poruka')}`;
+  const href='mailto:office@milove.rs?subject='+encodeURIComponent('Upit sa sajta – '+v('ime'))+'&body='+encodeURIComponent(body);
+  ok.textContent='Otvaramo vaš mail program sa spremnom porukom za office@milove.rs. Ako se ne otvori, pošaljite nam poruku direktno na office@milove.rs.';
+  ok.classList.add('show');
+  try{location.href=href}catch(x){}
+});
+}
+</script>
+</body>
+</html>
